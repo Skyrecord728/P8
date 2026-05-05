@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.p8.mapper.PointsMapper">
+
+    <select id="exists" parameterType="string" resultType="boolean">
+        SELECT COUNT(1) > 0
+        FROM points_record
+        WHERE order_no = #{orderNo}
+    </select>
+
+    <insert id="insert">
+        INSERT INTO points_record(order_no, user_id, points)
+        VALUES (#{orderNo}, #{userId}, #{points})
+    </insert>
+
+</mapper>
